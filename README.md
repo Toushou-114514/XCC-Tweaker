@@ -19,7 +19,7 @@ XCC Tweaker 是一个针对 [XMUER Coding Community (XCC)](https://coding.xmuer.
    - [ScriptCat](https://scriptcat.org/)
 2. 下载或复制本仓库中的 [`XCC Tweaker.user.js`](./XCC%20Tweaker.user.js) 文件。
 
-    或者 [点我一键安装 XMW++](https://raw.githubusercontent.com/Toushou-114514/XCC-Tweaker/toushou/XCC_Tweaker.user.js)
+    或者 [点我一键安装 XMW++](https://raw.githubusercontent.com/Toushou-114514/XCC-Tweaker/main/XCC_Tweaker.user.js)
 3. 在脚本管理器中选择「新建脚本」，将文件内容粘贴进去并保存；或直接把 `.user.js` 文件拖进脚本管理器安装。
 4. 打开 <https://coding.xmuer.online/>，插件会自动生效。
 
