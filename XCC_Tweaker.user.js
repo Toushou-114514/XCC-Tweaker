@@ -810,7 +810,6 @@ html.m3-ui :focus-visible {
      *  重新排版：作品详情页（/@用户/作品id）
      * ============================================================ */
     let detailTimer = null;
-    let fabRaf = null;
 
     function detailIsProjectPage() {
         return /^\/@[^/]+\/[^/]+/.test(location.pathname);
@@ -831,7 +830,6 @@ html.m3-ui :focus-visible {
         document.documentElement.classList.toggle('xcc-tweaker-search', splitState.enabled && location.pathname === '/search');
         if (!on) {
             document.querySelectorAll('.project-sidebar > [data-xcc-section]').forEach(el => el.removeAttribute('data-xcc-section'));
-            document.querySelectorAll('.xcc-tweaker-fab-hidden').forEach(el => el.classList.remove('xcc-tweaker-fab-hidden'));
             return;
         }
         // 右侧栏目标题打标（CSS 根据 data-xcc-section 排序）
@@ -841,7 +839,6 @@ html.m3-ui :focus-visible {
             if (title) sec.setAttribute('data-xcc-section', title);
         });
         enhanceDiscussion();
-        scheduleFabOverlap();
     }
 
     // 讨论区显示逻辑修正：回复按时间排序，并按「回复 @谁」的链接形成嵌套缩进
@@ -899,34 +896,6 @@ html.m3-ui :focus-visible {
                 art.style.setProperty('--xcc-depth', String(depth));
             });
         });
-    }
-
-    // 悬浮窗与作品播放器重叠时自动避让
-    function scheduleFabOverlap() {
-        if (fabRaf) return;
-        fabRaf = requestAnimationFrame(() => {
-            fabRaf = null;
-            updateFabOverlap();
-        });
-    }
-
-    function updateFabOverlap() {
-        const fab = document.getElementById('xcc-tweaker-fab');
-        if (!fab) return;
-        if (!splitState.enabled) {
-            fab.classList.remove('xcc-tweaker-fab-hidden');
-            return;
-        }
-        const player = document.querySelector('.player-container');
-        if (!player) {
-            fab.classList.remove('xcc-tweaker-fab-hidden');
-            return;
-        }
-        const f = fab.getBoundingClientRect();
-        const p = player.getBoundingClientRect();
-        const overlap = f.width > 0 && p.width > 0 &&
-            f.bottom > p.top && f.top < p.bottom && f.right > p.left && f.left < p.right;
-        fab.classList.toggle('xcc-tweaker-fab-hidden', overlap);
     }
 
     function applySplit(enabled) {
@@ -1214,7 +1183,6 @@ html.m3-ui :focus-visible {
                 fab.__xccLastDrag = Date.now();
                 const r = fab.getBoundingClientRect();
                 GM_setValue('ui_fabPos', { left: r.left, top: r.top });
-                scheduleFabOverlap();
             }
         };
         fab.addEventListener('pointerup', endDrag);
@@ -1334,10 +1302,6 @@ form.header-search.xcc-tweaker-search-btn .header-search-icon{width:22px!importa
 .xcc-tweaker-host-collapsed{margin-bottom:0!important}
 .xcc-tweaker-host-collapsed>.feed-sentinel{padding:.25rem 0!important}
 /* ===== 作品详情页：重新排版 ===== */
-/* 悬浮窗若与作品播放器重叠则自动避让（隐藏） */
-.xcc-tweaker-fab.xcc-tweaker-fab-hidden{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
-/* 详情页重新排版时隐藏悬浮窗 */
-html.xcc-tweaker-detail .xcc-tweaker-fab{display:none!important}
 /* 左栏：主标题(名称+meta) → 作者 → 作品 → 点赞收藏行 → 讨论区 */
 html.xcc-tweaker-detail .project-main{display:flex!important;flex-direction:column!important;gap:1.25rem}
 html.xcc-tweaker-detail .project-info{display:contents!important}
@@ -1511,7 +1475,7 @@ html.xcc-tweaker-detail .replies-list>article.xcc-post.is-reply::before{content:
             if (e.key === 'Escape') closePanel();
         });
 
-        // 窗口缩放时把悬浮窗收回到可视范围内，并重新判断避让
+        // 窗口缩放时把悬浮窗收回到可视范围内
         window.addEventListener('resize', () => {
             const fab = document.getElementById('xcc-tweaker-fab');
             if (fab && fab.style.left) {
@@ -1519,11 +1483,7 @@ html.xcc-tweaker-detail .replies-list>article.xcc-post.is-reply::before{content:
                 const t = parseFloat(fab.style.top);
                 if (Number.isFinite(l) && Number.isFinite(t)) setFabPos(fab, l, t);
             }
-            scheduleFabOverlap();
         });
-        // 滚动时重新判断悬浮窗是否与作品播放器重叠
-        window.addEventListener('scroll', scheduleFabOverlap, { passive: true });
-        scheduleFabOverlap();
 
         // 浏览器前进/后退时也检查是否进入编辑器
         window.addEventListener('popstate', () => {
