@@ -17,7 +17,7 @@ XCC Tweaker 是一个针对 [XMUER Coding Community (XCC)](https://coding.xmuer.
 1. 安装用户脚本管理器（任选其一）：
    - [Tampermonkey](https://www.tampermonkey.net/)
    - [ScriptCat](https://scriptcat.org/)
-2. 下载或复制本仓库中的 [`XCC_Tweaker.user.js`](./XCC_Tweaker.user.js) 文件。
+2. 下载或复制本仓库中的 [`XCC Tweaker.user.js`](./XCC%20Tweaker.user.js) 文件。
 
     或者 [点我一键安装](https://raw.githubusercontent.com/Toushou-114514/XCC-Tweaker/main/XCC_Tweaker.user.js)
 3. 在脚本管理器中选择「新建脚本」，将文件内容粘贴进去并保存；或直接把 `.user.js` 文件拖进脚本管理器安装。
