@@ -41,5 +41,4 @@ XCC Tweaker 是一个针对 [XMUER Coding Community (XCC)](https://coding.xmuer.
 
 - 作者：Toushou（[@Toushou-114514](https://github.com/Toushou-114514)）
 - 仓库：[XCC-Tweaker](https://github.com/Toushou-114514/XCC-Tweaker)
-- 当前版本：0.1.0
 - 许可证：MIT（详见 [`LICENSE`](./LICENSE)）
